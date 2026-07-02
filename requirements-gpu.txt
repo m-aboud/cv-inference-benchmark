@@ -1,0 +1,11 @@
+# Install the CUDA-specific PyTorch wheel that matches your driver/CUDA environment.
+# Example for CUDA 12.1:
+# pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
+
+tensorflow>=2.16
+onnx>=1.16
+pycocotools>=2.0.7
+nvtx>=0.2
+
+# TensorRT Python packages are usually installed from NVIDIA indexes or NGC containers.
+# See NVIDIA TensorRT installation docs for the package matching your CUDA/TensorRT version.

@@ -1,0 +1,25 @@
+run:
+  name: tensorflow_fp16_detection
+  seed: 42
+  warmup_iterations: 20
+  benchmark_iterations: 100
+  device: cuda:0
+
+dataset:
+  type: image_folder
+  path: data/images
+  annotation_path: data/annotations/instances_val.json
+  image_size: [640, 640]
+  limit: 500
+
+models:
+  - name: detector_savedmodel_fp16
+    backend: tensorflow
+    task: detection
+    model_path: models/detector_saved_model
+    precision: fp16
+    batch_sizes: [1, 4, 8, 16]
+
+report:
+  latency_percentiles: [50, 90, 95, 99]
+  primary_latency_percentile: 95

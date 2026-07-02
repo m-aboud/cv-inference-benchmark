@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Environments
+.venv/
+venv/
+.env
+
+# Benchmark artifacts
+runs/
+outputs/
+reports/
+*.engine
+*.onnx
+*.pt
+*.pth
+*.h5
+*.pb
+*.tflite
+calibration/*.cache
+models/
+data/images/
+data/annotations/
+
+# IDE
+.vscode/
+.idea/
+.DS_Store

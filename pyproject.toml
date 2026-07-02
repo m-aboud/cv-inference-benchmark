@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cv-inference-benchmark"
+version = "0.1.0"
+description = "Benchmark CV inference across PyTorch, TensorFlow, and TensorRT backends on CUDA GPUs."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Mohammad Abood", email = "mudrick2000@gmail.com"}]
+keywords = ["computer-vision", "benchmark", "cuda", "tensorrt", "pytorch", "tensorflow", "inference"]
+dependencies = [
+  "numpy>=1.24",
+  "pandas>=2.0",
+  "matplotlib>=3.7",
+  "pyyaml>=6.0",
+  "opencv-python-headless>=4.8",
+  "rich>=13.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=7.4",
+  "pytest-cov>=4.1",
+  "ruff>=0.5",
+  "mypy>=1.8",
+]
+coco = ["pycocotools>=2.0.7"]
+gpu = [
+  "torch>=2.3",
+  "torchvision>=0.18",
+  "tensorflow>=2.16",
+  "onnx>=1.16",
+]
+nvtx = ["nvtx>=0.2"]
+
+[project.scripts]
+cvinferbench = "cvinferbench.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["cvinferbench*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
